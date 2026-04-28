@@ -99,13 +99,7 @@ class ShowSplit:
         Returns:
             Command name if found, None otherwise
         """
-        for key, value in key_dict.items():
-            if key in result.group(0):
-                if isinstance(value, OrderedDict):
-                    return self._find_command(result, value)
-                return value
-        logging.error(f"No key found for: {result.group(0)}")
-        return None
+        pass
 
     def split(
         self, lines: Optional[List[str]], pattern: Optional[str] = None
@@ -127,24 +121,4 @@ class ShowSplit:
             >>> result['version']
             ['switch#show version', 'Cisco IOS...']
         """
-        key: Optional[str] = None
-        pattern = r".*#sh.*" if pattern is None else pattern
-
-        if lines is None:
-            return None
-
-        for line in lines:
-            line_lower = str(line).lower()
-            result = re.search(pattern, line_lower)
-
-            if result:
-                key = self._find_command(result, self.key_dictionary)
-                if key is not None:
-                    self.shcmd_dict[key] = []
-                else:
-                    logging.error(f"Debug: {line_lower}")
-
-            if key is not None:
-                self.shcmd_dict[key].append(line.rstrip())
-
-        return self.shcmd_dict
+        pass

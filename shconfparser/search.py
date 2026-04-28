@@ -39,9 +39,7 @@ class Search:
         Returns:
             True if valid, False otherwise
         """
-        if data is None:
-            return False
-        return isinstance(data, dtype)
+        pass
 
     def get_pattern(self, pattern: Union[str, Pattern[str]], strip: bool = True) -> Pattern[str]:
         """Convert string to compiled regex pattern with error handling.
@@ -57,20 +55,7 @@ class Search:
             ValueError: If pattern is invalid type
             re.error: If regex compilation fails
         """
-        # Check if already a compiled pattern
-        if isinstance(pattern, re.Pattern):
-            return pattern
-
-        if not isinstance(pattern, str):
-            raise ValueError(f"Pattern must be str or compiled regex, got {type(pattern)}")
-
-        if strip:
-            pattern = pattern.strip()
-
-        try:
-            return re.compile(pattern)
-        except re.error as e:
-            raise re.error(f"Invalid regex pattern '{pattern}': {e}")
+        pass
 
     def search_in_tree(
         self, pattern: Union[str, Pattern[str]], data: Optional[TreeData] = None
@@ -84,15 +69,7 @@ class Search:
         Returns:
             First match object, or None if not found
         """
-        if not self.validate(data) or data is None:
-            return None
-
-        p = self.get_pattern(pattern)
-        for key in data:
-            res = p.match(key)
-            if res:
-                return res
-        return None
+        pass
 
     def search_all_in_tree(
         self, pattern: Union[str, Pattern[str]], data: Optional[TreeData] = None
@@ -106,16 +83,7 @@ class Search:
         Returns:
             OrderedDict mapping match objects to keys, or None if no matches
         """
-        if not self.validate(data) or data is None:
-            return None
-
-        p = self.get_pattern(pattern)
-        match: OrderedDict[re.Match[str], str] = OrderedDict()
-        for key in data:
-            res = p.match(key)
-            if res:
-                match[res] = key
-        return match if len(match) else None
+        pass
 
     def search_in_tree_level(
         self, pattern: Union[str, Pattern[str]], data: Optional[TreeData] = None, level: int = 0
@@ -130,21 +98,7 @@ class Search:
         Returns:
             First matching key, or None if not found
         """
-        if not self.validate(data) or data is None:
-            return None
-
-        p = self.get_pattern(pattern)
-        for key in data:
-            if p.match(key):
-                return key
-            value = data[key]
-            if value is None:
-                continue
-            if isinstance(value, OrderedDict) and level > 0:
-                res = self.search_in_tree_level(p, value, level=level - 1)
-                if res:
-                    return res
-        return None
+        pass
 
     def search_in_table(
         self,
@@ -162,14 +116,7 @@ class Search:
         Returns:
             First matching row dict, or None if not found
         """
-        if not self.validate(data, dtype=list) or data is None or header_column is None:
-            return None
-
-        p = self.get_pattern(pattern)
-        for each_row in data:
-            if p.match(each_row[header_column]):
-                return each_row
-        return None
+        pass
 
     def search_all_in_table(
         self,
@@ -187,12 +134,4 @@ class Search:
         Returns:
             List of matching row dicts, or None if no matches
         """
-        if not self.validate(data, dtype=list) or data is None or header_column is None:
-            return None
-
-        p = self.get_pattern(pattern)
-        match: TableData = []
-        for each_row in data:
-            if p.match(each_row[header_column]):
-                match.append(each_row)
-        return match if len(match) else None
+        pass

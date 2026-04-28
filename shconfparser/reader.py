@@ -49,9 +49,7 @@ class Reader:
         Returns:
             True if path is a valid file, False otherwise
         """
-        if path.exists(self.path):
-            return path.isfile(self.path)
-        return False
+        pass
 
     def read(self) -> Optional[List[str]]:
         """Read file contents with robust error handling.
@@ -62,21 +60,4 @@ class Reader:
         Raises:
             FileReadError: If file read fails for reasons other than file not found
         """
-        if not self._isfile():
-            logger.warning(f"File not found or not accessible: {self.path}")
-            return None
-
-        try:
-            with builtins.open(self.path, encoding=self.encoding) as f:
-                lines = f.readlines()
-                logger.debug(f"Successfully read {len(lines)} lines from {self.path}")
-                return lines
-        except UnicodeDecodeError as e:
-            logger.error(f"Encoding error reading {self.path}: {e}")
-            raise FileReadError(self.path, f"Encoding error: {e}")
-        except PermissionError as e:
-            logger.error(f"Permission denied reading {self.path}: {e}")
-            raise FileReadError(self.path, "Permission denied")
-        except Exception as e:
-            logger.error(f"Unexpected error reading {self.path}: {e}")
-            raise FileReadError(self.path, str(e))
+        pass
